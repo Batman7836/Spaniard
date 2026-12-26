@@ -77,11 +77,17 @@ export function createInitialUserState(): UserState {
     mockExams: [],
     seenMockDrillIds: [],
     day14Cleared: false,
+    lingoQuestCompleted: {},
     settings: {
       preferredVoice: 'es-ES',
       speechRate: 0.92,
       lenientAccentsDefault: false,
       soundEffects: true,
+      voiceEngine: 'auto',
+      geminiApiKey: '',
+      geminiVoiceName: 'Aoede',
+      geminiLiveModel: 'gemini-2.5-flash-native-audio-preview-12-2025',
+      offlineVoiceUri: '',
     },
   };
 }
@@ -134,12 +140,20 @@ export function saveUserState(state: UserState): void {
 }
 
 export function exportUserStateJson(state: UserState): string {
+  // Never leak personal BYOK API keys inside exported progress backup files
+  const sanitizedState: UserState = {
+    ...state,
+    settings: {
+      ...state.settings,
+      geminiApiKey: '',
+    },
+  };
   return JSON.stringify(
     {
       app: 'Prisma 20',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
-      state,
+      state: sanitizedState,
     },
     null,
     2

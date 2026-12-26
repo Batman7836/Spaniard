@@ -47,13 +47,16 @@ import { DrillEngine, type DrillSessionSummary } from './components/DrillEngine'
 import { MockExamView } from './components/MockExamView';
 import { MistakeVaultView } from './components/MistakeVaultView';
 import { MiniGameHub } from './components/MiniGameHub';
+import { LingoQuestGame } from './components/LingoQuestGame';
 import { SettingsBackupModal } from './components/SettingsBackupModal';
+import { configureSpeechEngine } from './lib/tts';
 
 type ActiveTab = 'campaign' | 'arcade' | 'mock' | 'vault';
 
 type ActiveOverlay =
   | null
   | { kind: 'unit'; unit: UnitNumber; stage: UnitStage }
+  | { kind: 'lingo-quest'; unitFilter: 'all' | UnitNumber }
   | {
       kind: 'session';
       title: string;
@@ -82,6 +85,7 @@ export function App() {
 
   useEffect(() => {
     saveUserState(userState);
+    configureSpeechEngine(userState.settings);
   }, [userState]);
 
   const goldCount = getCompletedUnitsCount(userState);
@@ -492,6 +496,36 @@ export function App() {
               })
             }
           />
+        ) : overlay?.kind === 'lingo-quest' ? (
+          <LingoQuestGame
+            units={ALL_UNITS}
+            completedMap={userState.lingoQuestCompleted ?? {}}
+            preferredVoice={userState.settings.preferredVoice}
+            speechRate={userState.settings.speechRate}
+            soundEffects={userState.settings.soundEffects}
+            initialUnit={overlay.unitFilter}
+            onCompleteLesson={({ lessonId, xpEarned, stars, accuracyPct, bestCombo }) =>
+              setUserState((prev) => {
+                const prevMap = prev.lingoQuestCompleted ?? {};
+                const cur = prevMap[lessonId];
+                return {
+                  ...prev,
+                  ...updateDailyStreak(prev),
+                  xp: prev.xp + xpEarned,
+                  bestCombo: Math.max(prev.bestCombo, bestCombo),
+                  lingoQuestCompleted: {
+                    ...prevMap,
+                    [lessonId]: {
+                      stars: Math.max(cur?.stars ?? 0, stars),
+                      bestAccuracy: Math.max(cur?.bestAccuracy ?? 0, accuracyPct),
+                      completions: (cur?.completions ?? 0) + 1,
+                    },
+                  },
+                };
+              })
+            }
+            onExit={() => setOverlay(null)}
+          />
         ) : overlay?.kind === 'session' ? (
           <div className="space-y-4">
             <button
@@ -530,8 +564,15 @@ export function App() {
           <MiniGameHub
             allDrills={ALL_DRILLS}
             unresolvedMistakesCount={unresolvedMistakesCount}
+            lingoQuestCrowns={
+              Object.values(userState.lingoQuestCompleted ?? {}).filter((c) => c.stars >= 3).length
+            }
+            lingoQuestCompletedCount={Object.keys(userState.lingoQuestCompleted ?? {}).length}
             onLaunchDrills={(title, subtitle, drills) =>
               setOverlay({ kind: 'session', title, subtitle, drills })
+            }
+            onLaunchLingoQuest={(unitFilter) =>
+              setOverlay({ kind: 'lingo-quest', unitFilter })
             }
             onOpenVault={() => setTab('vault')}
           />

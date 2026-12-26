@@ -2,18 +2,24 @@ import React, { useState } from 'react';
 import {
   BookOpen,
   Crosshair,
+  Crown,
   Gamepad2,
   Grid3X3,
   MessageSquare,
   ShieldAlert,
+  Sparkles,
   Volume2,
 } from 'lucide-react';
 import type { DrillItem, DrillType, UnitNumber } from '../types/curriculum';
+import { PacoMascot } from './LingoGraphics';
 
 interface MiniGameHubProps {
   allDrills: DrillItem[];
   unresolvedMistakesCount: number;
+  lingoQuestCrowns: number;
+  lingoQuestCompletedCount: number;
   onLaunchDrills: (title: string, subtitle: string, drills: DrillItem[]) => void;
+  onLaunchLingoQuest: (unitFilter: 'all' | UnitNumber) => void;
   onOpenVault: () => void;
 }
 
@@ -29,7 +35,10 @@ function shuffle<T>(arr: T[]): T[] {
 export const MiniGameHub: React.FC<MiniGameHubProps> = ({
   allDrills,
   unresolvedMistakesCount,
+  lingoQuestCrowns,
+  lingoQuestCompletedCount,
   onLaunchDrills,
+  onLaunchLingoQuest,
   onOpenVault,
 }) => {
   const [unitFilter, setUnitFilter] = useState<'all' | UnitNumber>('all');
@@ -45,7 +54,7 @@ export const MiniGameHub: React.FC<MiniGameHubProps> = ({
 
   const games = [
     {
-      title: '1. Conjugation Forge',
+      title: '2. Conjugation Forge',
       desc: 'Rapid-fire verb grids with visual BOOT highlighting showing why nosotros & vosotros never stem-change.',
       icon: Grid3X3,
       accent: 'border-violet-500/35 from-slate-900 to-violet-950/30',
@@ -60,7 +69,7 @@ export const MiniGameHub: React.FC<MiniGameHubProps> = ({
         ),
     },
     {
-      title: '2. Trap Sniper',
+      title: '3. Trap Sniper',
       desc: 'Fast 2–4 option contrasts & fill-in-the-blank exam traps with instant 1-line grammar explanations.',
       icon: Crosshair,
       accent: 'border-amber-500/35 from-slate-900 to-amber-950/30',
@@ -75,7 +84,7 @@ export const MiniGameHub: React.FC<MiniGameHubProps> = ({
         ),
     },
     {
-      title: '3. Sentence & Dialogue Builder',
+      title: '4. Sentence & Dialogue Builder',
       desc: 'Clickable word-tile ordering for introductions, directions, routines, and también/tampoco dialogues.',
       icon: MessageSquare,
       accent: 'border-sky-500/35 from-slate-900 to-sky-950/30',
@@ -90,8 +99,8 @@ export const MiniGameHub: React.FC<MiniGameHubProps> = ({
         ),
     },
     {
-      title: '4. Audio Dictation & Spelling Blitz',
-      desc: 'Offline Spanish TTS speaks numbers, times, minimal pairs & spelling traps (g/gu/j, c/z/s, r/rr).',
+      title: '5. Audio Dictation & Spelling Blitz',
+      desc: 'Gemini Live or Offline Neural Spanish audio speaks numbers, times, minimal pairs & spelling traps.',
       icon: Volume2,
       accent: 'border-cyan-500/35 from-slate-900 to-cyan-950/30',
       badge: 'text-cyan-300',
@@ -105,8 +114,8 @@ export const MiniGameHub: React.FC<MiniGameHubProps> = ({
         ),
     },
     {
-      title: '5. Cloze Reading & Cultural Cards',
-      desc: 'Textbook passages on routines, neighborhoods, Spanish meals, and cultural trivia.',
+      title: '6. Cloze Reading & Cultural Cards',
+      desc: 'Self-contained Spanish passages on daily routines, neighborhoods, Hispanic food, and culture.',
       icon: BookOpen,
       accent: 'border-emerald-500/35 from-slate-900 to-emerald-950/30',
       badge: 'text-emerald-300',
@@ -120,7 +129,7 @@ export const MiniGameHub: React.FC<MiniGameHubProps> = ({
         ),
     },
     {
-      title: '6. Mistake Vault',
+      title: '7. Mistake Vault',
       desc: 'Inspect your top 20 most-missed rules & launch a 1-click weakness-crushing drill.',
       icon: ShieldAlert,
       accent: 'border-rose-500/35 from-slate-900 to-rose-950/30',
@@ -137,7 +146,7 @@ export const MiniGameHub: React.FC<MiniGameHubProps> = ({
         <div>
           <div className="text-xs font-bold uppercase tracking-widest text-amber-400 flex items-center gap-1.5">
             <Gamepad2 className="w-4 h-4" />
-            6 Interactive Mini-Games
+            7 Interactive Mini-Games
           </div>
           <h2 className="text-2xl font-black text-white mt-0.5">Skill Arcade</h2>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
@@ -173,6 +182,38 @@ export const MiniGameHub: React.FC<MiniGameHubProps> = ({
           ))}
         </div>
       </div>
+
+      {/* FEATURED #1 MINI-GAME: DUOLINGO-STYLE LINGO QUEST */}
+      <button
+        type="button"
+        onClick={() => onLaunchLingoQuest(unitFilter)}
+        className="w-full text-left rounded-3xl border-2 border-emerald-400/45 bg-gradient-to-br from-emerald-950/60 via-slate-900 to-teal-950/50 p-5 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 hover:scale-[1.005] transition shadow-xl shadow-emerald-950/30 cursor-pointer"
+      >
+        <div className="flex items-center gap-4 sm:gap-5">
+          <PacoMascot mood="happy" className="w-20 h-20 sm:w-24 sm:h-24 shrink-0" />
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black uppercase tracking-wider">
+                <Sparkles className="w-3 h-3" /> NEW • Duolingo Style
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold">
+                <Crown className="w-3 h-3" /> {lingoQuestCrowns} Crowns • {lingoQuestCompletedCount}/24
+              </span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-black text-white">
+              1. Lingo Quest — Illustrated Adventure Path
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
+              Travel a winding 24-lesson Spanish map with Paco the Owl! Play custom illustrated
+              picture cards, character chat dialogues, audio word-bank tiles, pair matching &amp;
+              5-heart crown quests.
+            </p>
+          </div>
+        </div>
+        <div className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 border-b-4 border-emerald-700 text-slate-950 font-black text-sm text-center shrink-0">
+          Play Lingo Quest →
+        </div>
+      </button>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {games.map((g) => {

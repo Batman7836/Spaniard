@@ -186,6 +186,18 @@ export type RankTitle =
 
 export type GameMode = 'practice' | 'hardcore';
 
+export type VoiceEngineMode = 'auto' | 'gemini-live' | 'offline-neural' | 'offline-system';
+
+export type GeminiVoiceName =
+  | 'Aoede'
+  | 'Kore'
+  | 'Puck'
+  | 'Charon'
+  | 'Fenrir'
+  | 'Leda'
+  | 'Orus'
+  | 'Zephyr';
+
 export interface UserState {
   startDateIso: string;
   examDateIso: string;
@@ -202,10 +214,16 @@ export interface UserState {
   mockExams: MockExamReport[];
   seenMockDrillIds: string[];
   day14Cleared: boolean;
+  lingoQuestCompleted?: Record<string, { stars: number; bestAccuracy: number; completions: number }>;
   settings: {
     preferredVoice: 'es-ES' | 'es-MX';
     speechRate: number;
     lenientAccentsDefault: boolean;
     soundEffects: boolean;
+    voiceEngine: VoiceEngineMode;
+    geminiApiKey: string;
+    geminiVoiceName: GeminiVoiceName;
+    geminiLiveModel: string;
+    offlineVoiceUri: string;
   };
 }
