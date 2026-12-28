@@ -1,4 +1,6 @@
 import type { UnitData } from '../types/curriculum';
+import { unit5Book } from './book/unit5Book';
+import { unit5Vocab } from './book/unit5Vocab';
 
 export const unit5: UnitData = {
  unit: 5,
@@ -468,7 +470,9 @@ export const unit5: UnitData = {
  genderOrNote: 'Key examples: silent "u" needed in gue/gui for /g/!',
  audioText: 'gente, girasol, guerrero, águila, guía, cajón, mágico, jersey.',
  },
+ ...unit5Vocab,
  ],
+ book: unit5Book,
  drills: [
  // ==================== MULTIPLE-CHOICE (18: u5-d-01. u5-d-18) ====================
  {

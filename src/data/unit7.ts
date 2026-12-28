@@ -1,4 +1,6 @@
 import type { UnitData } from '../types/curriculum';
+import { unit7Book } from './book/unit7Book';
+import { unit7Vocab } from './book/unit7Vocab';
 
 export const unit7: UnitData = {
  unit: 7,
@@ -466,6 +468,7 @@ export const unit7: UnitData = {
  genderOrNote: 'In Spain, midday lunch extends to ~15:00.',
  audioText: 'A las doce y uno un chileno saluda con buenas tardes.',
  },
+ ...unit7Vocab,
  ],
  drills: [
  // ==================== GRAMMAR (16 drills: 4 conjugation-grid, 6 multiple-choice, 4 fill-blank, 2 tile-order) ====================
@@ -1238,4 +1241,5 @@ export const unit7: UnitData = {
  explanation: 'Key cultural & geography facts: Bogotá is Colombia’s capital (with Medellín & Cali and 5 neighbors), and the CSS survey shows 62% TV, 22% siesta, and 14% toros.',
  },
  ],
+ book: unit7Book,
 };

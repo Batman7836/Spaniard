@@ -1,4 +1,6 @@
 import type { UnitData } from '../types/curriculum';
+import { unit2Book } from './book/unit2Book';
+import { unit2Vocab } from './book/unit2Vocab';
 
 export const unit2: UnitData = {
  unit: 2,
@@ -512,7 +514,9 @@ export const unit2: UnitData = {
  genderOrNote: 'Spain’s 5 officially bilingual communities.',
  audioText: 'Cataluña, País Vasco, Comunidad Valenciana, Islas Baleares y Galicia.',
  },
+ ...unit2Vocab,
  ],
+ book: unit2Book,
  drills: [
  // --- MULTIPLE CHOICE (18) ---
  {

@@ -1,4 +1,6 @@
 import type { UnitData } from '../types/curriculum';
+import { unit6Book } from './book/unit6Book';
+import { unit6Vocab } from './book/unit6Vocab';
 
 export const unit6: UnitData = {
  unit: 6,
@@ -465,7 +467,9 @@ export const unit6: UnitData = {
  genderOrNote: 'Usage note: cuadra = calle o manzana.',
  audioText: 'la cuadra. Siga tres cuadras todo recto.',
  },
+ ...unit6Vocab,
  ],
+ book: unit6Book,
  drills: [
  // ==================== MULTIPLE-CHOICE (18: u6-d-01. u6-d-18) ====================
  {

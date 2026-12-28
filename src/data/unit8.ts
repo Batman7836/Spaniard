@@ -1,4 +1,6 @@
 import type { UnitData } from '../types/curriculum';
+import { unit8Book } from './book/unit8Book';
+import { unit8Vocab } from './book/unit8Vocab';
 
 export const unit8: UnitData = {
  unit: 8,
@@ -464,6 +466,7 @@ export const unit8: UnitData = {
  genderOrNote: '7 Spanish /l/, /r/, /rr/ minimal pairs',
  audioText: 'para, parra; pelo, perro; celo, cero; bola, borra; rima, lima; mira, mirra; suero, suelo.',
  },
+ ...unit8Vocab,
  ],
  drills: [
  // ==================== GRAMMAR (16 drills: 3 conjugation-grid, 7 multiple-choice, 4 fill-blank, 2 tile-order) ====================
@@ -1217,4 +1220,5 @@ export const unit8: UnitData = {
  explanation: 'All facts are accurate: chronological order of the 5 meals, regional meaning of "almorzar", and the UNESCO Mediterranean diet countries.',
  },
  ],
+ book: unit8Book,
 };

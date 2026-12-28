@@ -1,4 +1,6 @@
 import type { UnitData } from '../types/curriculum';
+import { unit4Book } from './book/unit4Book';
+import { unit4Vocab } from './book/unit4Vocab';
 
 export const unit4: UnitData = {
  unit: 4,
@@ -463,7 +465,9 @@ export const unit4: UnitData = {
  genderOrNote: '6 vowel vs. diphthong minimal pairs',
  audioText: 'vida, viuda, huevo, hubo, mido, miedo, piano, pino, luego, Lugo, lavo, labio',
  },
+ ...unit4Vocab,
  ],
+ book: unit4Book,
  drills: [
  // --- CONJUGATION GRID (2) ---
  {

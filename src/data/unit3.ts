@@ -1,4 +1,6 @@
 import type { UnitData } from '../types/curriculum';
+import { unit3Book } from './book/unit3Book';
+import { unit3Vocab } from './book/unit3Vocab';
 
 export const unit3: UnitData = {
  unit: 3,
@@ -466,7 +468,9 @@ export const unit3: UnitData = {
  genderOrNote: 'ONLY language in Spain NOT derived from Latin',
  audioText: 'el vasco o euskera, kaixo',
  },
+ ...unit3Vocab,
  ],
+ book: unit3Book,
  drills: [
  // --- CONJUGATION GRID (4) ---
  {
