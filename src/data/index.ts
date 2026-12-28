@@ -32,9 +32,14 @@ export const UNITS_BY_NUMBER: Record<UnitNumber, UnitData> = {
 
 export const ALL_FLASHCARDS: FlashcardItem[] = ALL_UNITS.flatMap((u) => u.flashcards);
 export const ALL_DRILLS: DrillItem[] = ALL_UNITS.flatMap((u) => u.drills);
+export const ALL_BOOK_DRILLS: DrillItem[] = ALL_UNITS.flatMap((u) =>
+  (u.book?.sections ?? []).flatMap((s) =>
+    s.blocks.flatMap((b) => (b.kind === 'exercise' ? b.items : []))
+  )
+);
 
 export const DRILLS_BY_ID: Record<string, DrillItem> = Object.fromEntries(
-  ALL_DRILLS.map((d) => [d.id, d])
+  [...ALL_DRILLS, ...ALL_BOOK_DRILLS].map((d) => [d.id, d])
 );
 
 export const FLASHCARDS_BY_ID: Record<string, FlashcardItem> = Object.fromEntries(

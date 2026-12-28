@@ -50,6 +50,8 @@ export interface FlashcardItem {
   exampleEn: string;
   genderOrNote?: string;
   audioText?: string;
+  /** Topic group used by the Word List / topic filter (e.g. 'Countries') */
+  topic?: string;
 }
 
 export interface ConjugationVerbData {
@@ -101,6 +103,74 @@ export interface DrillItem {
   isTrap?: boolean;
 }
 
+/* ------------------------------------------------------------------ */
+/* Textbook walkthrough (book order: sections → grammar boxes + exercises) */
+/* ------------------------------------------------------------------ */
+
+export interface BookExample {
+  es: string;
+  en: string;
+}
+
+export interface BookGrammarBlock {
+  kind: 'grammar';
+  id: string;
+  /** Spanish box title as printed in the book */
+  titleEs: string;
+  titleEn: string;
+  /** Plain-English explanation paragraphs */
+  explanation: string[];
+  table?: { headers: string[]; rows: string[][] };
+  examples?: BookExample[];
+  /** Extra tips / watch-outs in English */
+  tips?: string[];
+}
+
+export type BookSkill = 'listening' | 'reading' | 'speaking' | 'writing' | 'grammar' | 'vocab' | 'review';
+
+export interface BookExerciseBlock {
+  kind: 'exercise';
+  id: string;
+  /** Exercise number as printed (e.g. "1.1") */
+  number: string;
+  instructionEs: string;
+  instructionEn: string;
+  skills: BookSkill[];
+  /** What the exercise trains and how to solve it (English) */
+  explanation: string;
+  /** Optional context text (dialogues, cards…) shown above the items */
+  context?: string;
+  contextTitle?: string;
+  /** Auto-graded items (rendered with the drill engine) */
+  items: DrillItem[];
+  /** Answer key for the book exercise in a compact form */
+  answerKey?: string[];
+  /** For open speaking / writing tasks: a model answer to imitate */
+  modelAnswer?: BookExample[];
+  /** True when the book version needs the class audio CD; items here are TTS reconstructions */
+  audioReconstructed?: boolean;
+}
+
+export type BookBlock = BookGrammarBlock | BookExerciseBlock;
+
+export interface BookSection {
+  id: string;
+  /** Section number in the unit (0 = overview, 99 = self-assessment) */
+  number: string;
+  titleEs: string;
+  titleEn: string;
+  pages: string;
+  intro: string;
+  blocks: BookBlock[];
+}
+
+export interface BookLesson {
+  bookTitle: string;
+  pages: string;
+  objectives: { label: string; items: string[] }[];
+  sections: BookSection[];
+}
+
 export interface UnitData {
   unit: UnitNumber;
   title: string;
@@ -110,6 +180,8 @@ export interface UnitData {
   cheatSheet: CheatSheet;
   flashcards: FlashcardItem[];
   drills: DrillItem[];
+  /** Full textbook walkthrough (grammar boxes + every exercise, in book order) */
+  book?: BookLesson;
 }
 
 export interface StoredFSRSCard {

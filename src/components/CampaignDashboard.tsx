@@ -1,9 +1,11 @@
 import React from 'react';
 import {
   Award,
+  BookMarked,
   BookOpen,
   Calendar,
   CheckCircle2,
+  ChevronRight,
   Crown,
   FileCheck2,
   Flame,
@@ -23,10 +25,12 @@ import {
   getDueCards,
 } from '../lib/srs';
 
+import type { UnitStage } from './UnitWorkspace';
+
 interface CampaignDashboardProps {
   units: UnitData[];
   userState: UserState;
-  onOpenUnit: (unit: UnitNumber, stage?: 'cheat' | 'vocab' | 'drills' | 'boss') => void;
+  onOpenUnit: (unit: UnitNumber, stage?: UnitStage) => void;
   onStartDailyReview: () => void;
   onStartArena: (arenaId: ArenaId) => void;
   onOpenMockExam: () => void;
@@ -232,6 +236,21 @@ export const CampaignDashboard: React.FC<CampaignDashboardProps> = ({
                     )}
                   </div>
                 </div>
+
+                {/* Full Textbook Walkthrough Quick-Launch (when available) */}
+                {u.book && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenUnit(u.unit, 'book')}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-xs font-extrabold flex items-center justify-between gap-2 transition cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2">
+                      <BookMarked className="w-4 h-4 text-amber-400 shrink-0" />
+                      Full Textbook Lesson ({u.book.pages} • All Grammar &amp; Exercises)
+                    </span>
+                    <ChevronRight className="w-4 h-4 text-amber-300 shrink-0" />
+                  </button>
+                )}
 
                 {/* 4 Progressive Stage Quick-Launch Buttons */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">

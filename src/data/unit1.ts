@@ -1,4 +1,6 @@
 import type { UnitData } from '../types/curriculum';
+import { unit1Book } from './book/unit1Book';
+import { unit1Vocab } from './book/unit1Vocab';
 
 export const unit1: UnitData = {
  unit: 1,
@@ -498,7 +500,9 @@ export const unit1: UnitData = {
  genderOrNote: 'Essential classroom survival phrases.',
  audioText: '¡Más despacio, por favor! ¡Más alto, por favor! ¿Puedes deletrearlo, por favor?',
  },
+ ...unit1Vocab,
  ],
+ book: unit1Book,
  drills: [
  // --- MULTIPLE CHOICE (18) ---
  {

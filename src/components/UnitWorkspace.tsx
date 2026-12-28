@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
+  BookMarked,
   BookOpen,
   CheckCircle2,
   Crown,
@@ -17,11 +18,12 @@ import type {
   UnitProgress,
 } from '../types/curriculum';
 import { CheatSheetView } from './CheatSheetView';
+import { BookLessonView } from './BookLessonView';
 import { VocabForgeView } from './VocabForgeView';
 import { DrillEngine, type DrillSessionSummary } from './DrillEngine';
 import type { SpanishVoicePref } from '../lib/tts';
 
-export type UnitStage = 'cheat' | 'vocab' | 'drills' | 'boss';
+export type UnitStage = 'cheat' | 'book' | 'vocab' | 'drills' | 'boss';
 
 interface UnitWorkspaceProps {
   unit: UnitData;
@@ -104,10 +106,13 @@ export const UnitWorkspace: React.FC<UnitWorkspaceProps> = ({
     icon: React.ComponentType<{ className?: string }>;
     done: boolean;
   }> = [
-    { id: 'cheat', label: '1. Cheat Sheet', icon: BookOpen, done: progress.cheatSheetRead },
-    { id: 'vocab', label: '2. Vocab Forge', icon: Layers, done: progress.vocabForgeCompleted },
-    { id: 'drills', label: '3. Trap & Drills', icon: Target, done: progress.drillsCompleted },
-    { id: 'boss', label: '4. Boss Battle', icon: Swords, done: progress.bossGoldUnlocked },
+    ...(unit.book
+      ? [{ id: 'book' as const, label: 'Textbook', icon: BookMarked, done: false }]
+      : []),
+    { id: 'cheat', label: 'Cheat Sheet', icon: BookOpen, done: progress.cheatSheetRead },
+    { id: 'vocab', label: `Vocab (${unit.flashcards.length})`, icon: Layers, done: progress.vocabForgeCompleted },
+    { id: 'drills', label: 'Trap & Drills', icon: Target, done: progress.drillsCompleted },
+    { id: 'boss', label: 'Boss Battle', icon: Swords, done: progress.bossGoldUnlocked },
   ];
 
   return (
@@ -140,7 +145,7 @@ export const UnitWorkspace: React.FC<UnitWorkspaceProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className={`grid grid-cols-2 ${unit.book ? 'sm:grid-cols-5' : 'sm:grid-cols-4'} gap-2`}>
           {tabs.map((t) => {
             const Icon = t.icon;
             const active = stage === t.id;
@@ -173,6 +178,21 @@ export const UnitWorkspace: React.FC<UnitWorkspaceProps> = ({
       </div>
 
       {/* Stage Body */}
+      {stage === 'book' && unit.book && (
+        <BookLessonView
+          unitNumber={unit.unit}
+          book={unit.book}
+          mode={mode}
+          onModeChange={onModeChange}
+          preferredVoice={preferredVoice}
+          speechRate={speechRate}
+          soundEffects={soundEffects}
+          lenientAccents={lenientAccents}
+          onRecordDrillAnswer={onRecordDrillAnswer}
+          onGoToVocab={() => setStage('vocab')}
+        />
+      )}
+
       {stage === 'cheat' && (
         <CheatSheetView
           unit={unit}

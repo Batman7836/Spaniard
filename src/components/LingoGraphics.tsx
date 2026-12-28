@@ -243,7 +243,17 @@ export type IllustrationId =
   | 'soccer'
   | 'paella'
   | 'guitar'
-  | 'headache';
+  | 'headache'
+  | 'world-map'
+  | 'colors-palette'
+  | 'doctor-job'
+  | 'numbers-math'
+  | 'city-street'
+  | 'bathroom'
+  | 'suitcase'
+  | 'compass-sign'
+  | 'salad-diet'
+  | 'tea-remedy';
 
 /**
  * Custom crisp vector illustrations for Duolingo-style picture-choice cards.
@@ -561,6 +571,121 @@ export const LingoIllustration: React.FC<{ id: IllustrationId; className?: strin
           <path d="M55 54 L61 58 M61 54 L55 58" stroke="#0f172a" strokeWidth="2.5" strokeLinecap="round" />
           <path d="M43 66 Q50 61 57 66" stroke="#b91c1c" strokeWidth="2.5" fill="none" strokeLinecap="round" />
           <path d="M24 28 L34 34 L28 40 M76 28 L66 34 L72 40" stroke="#f43f5e" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+        </g>
+      )}
+
+      {id === 'world-map' && (
+        <g>
+          <rect width="100" height="100" rx="22" fill="#0ea5e9" fillOpacity="0.16" />
+          <circle cx="50" cy="50" r="30" fill="#0284c7" />
+          <path d="M30 42 Q38 30 48 36 Q52 44 42 52 Q32 54 30 42 Z" fill="#34d399" />
+          <path d="M54 30 Q68 32 72 46 Q64 56 56 50 Q50 40 54 30 Z" fill="#10b981" />
+          <path d="M48 56 Q60 58 64 70 Q52 76 46 66 Z" fill="#34d399" />
+          <circle cx="50" cy="50" r="30" fill="none" stroke="#bae6fd" strokeWidth="2.5" />
+        </g>
+      )}
+
+      {id === 'colors-palette' && (
+        <g>
+          <rect width="100" height="100" rx="22" fill="#f59e0b" fillOpacity="0.15" />
+          <path d="M50 20 C72 20 84 36 80 54 C77 66 64 62 62 72 C60 80 42 82 30 72 C18 62 18 36 34 25 C40 21 45 20 50 20 Z" fill="#fef3c7" stroke="#d97706" strokeWidth="2.5" />
+          <circle cx="36" cy="40" r="6" fill="#ef4444" />
+          <circle cx="52" cy="33" r="6" fill="#fbbf24" />
+          <circle cx="67" cy="42" r="6" fill="#10b981" />
+          <circle cx="34" cy="57" r="6" fill="#38bdf8" />
+          <circle cx="52" cy="64" r="5" fill="#0f172a" />
+        </g>
+      )}
+
+      {id === 'doctor-job' && (
+        <g>
+          <rect width="100" height="100" rx="22" fill="#14b8a6" fillOpacity="0.16" />
+          <rect x="20" y="28" width="60" height="52" rx="12" fill="#f8fafc" stroke="#14b8a6" strokeWidth="3" />
+          <path d="M40 28 V20 Q40 16 44 16 H56 Q60 16 60 20 V28" fill="none" stroke="#0d9488" strokeWidth="4" />
+          <rect x="44" y="40" width="12" height="28" rx="3" fill="#ef4444" />
+          <rect x="36" y="48" width="28" height="12" rx="3" fill="#ef4444" />
+        </g>
+      )}
+
+      {id === 'numbers-math' && (
+        <g>
+          <rect width="100" height="100" rx="22" fill="#8b5cf6" fillOpacity="0.16" />
+          <rect x="18" y="18" width="28" height="28" rx="8" fill="#10b981" />
+          <path d="M32 25 V39 M25 32 H39" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" />
+          <rect x="54" y="18" width="28" height="28" rx="8" fill="#f43f5e" />
+          <path d="M61 32 H75" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" />
+          <rect x="18" y="54" width="28" height="28" rx="8" fill="#38bdf8" />
+          <path d="M26 62 L38 74 M38 62 L26 74" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" />
+          <rect x="54" y="54" width="28" height="28" rx="8" fill="#f59e0b" />
+          <path d="M61 65 H75 M61 72 H75" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" />
+        </g>
+      )}
+
+      {id === 'city-street' && (
+        <g>
+          <rect width="100" height="100" rx="22" fill="#6366f1" fillOpacity="0.16" />
+          <rect x="16" y="34" width="22" height="48" rx="4" fill="#818cf8" />
+          <rect x="40" y="20" width="24" height="62" rx="4" fill="#4f46e5" />
+          <rect x="66" y="42" width="18" height="40" rx="4" fill="#38bdf8" />
+          <rect x="45" y="28" width="5" height="6" rx="1" fill="#fde047" />
+          <rect x="54" y="28" width="5" height="6" rx="1" fill="#fde047" />
+          <rect x="45" y="40" width="5" height="6" rx="1" fill="#fde047" />
+          <rect x="54" y="40" width="5" height="6" rx="1" fill="#fde047" />
+          <rect x="21" y="42" width="5" height="6" rx="1" fill="#e0e7ff" />
+          <rect x="28" y="42" width="5" height="6" rx="1" fill="#e0e7ff" />
+        </g>
+      )}
+
+      {id === 'bathroom' && (
+        <g>
+          <rect width="100" height="100" rx="22" fill="#06b6d4" fillOpacity="0.16" />
+          <path d="M18 54 H82 V64 Q82 78 66 78 H34 Q18 78 18 64 Z" fill="#f8fafc" stroke="#38bdf8" strokeWidth="3" />
+          <circle cx="34" cy="44" r="6" fill="#bae6fd" opacity="0.8" />
+          <circle cx="46" cy="40" r="8" fill="#e0f2fe" opacity="0.85" />
+          <circle cx="58" cy="44" r="6" fill="#bae6fd" opacity="0.8" />
+          <line x1="28" y1="78" x2="25" y2="85" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+          <line x1="72" y1="78" x2="75" y2="85" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+        </g>
+      )}
+
+      {id === 'suitcase' && (
+        <g>
+          <rect width="100" height="100" rx="22" fill="#f97316" fillOpacity="0.16" />
+          <path d="M38 30 V22 Q38 18 42 18 H58 Q62 18 62 22 V30" fill="none" stroke="#94a3b8" strokeWidth="4" />
+          <rect x="20" y="30" width="60" height="50" rx="10" fill="#f97316" />
+          <line x1="34" y1="30" x2="34" y2="80" stroke="#fbbf24" strokeWidth="4" />
+          <line x1="66" y1="30" x2="66" y2="80" stroke="#fbbf24" strokeWidth="4" />
+          <rect x="44" y="48" width="12" height="10" rx="2" fill="#fef3c7" />
+        </g>
+      )}
+
+      {id === 'compass-sign' && (
+        <g>
+          <rect width="100" height="100" rx="22" fill="#10b981" fillOpacity="0.16" />
+          <rect x="46" y="20" width="8" height="64" rx="3" fill="#94a3b8" />
+          <path d="M22 28 H68 L78 36 L68 44 H22 Z" fill="#10b981" />
+          <path d="M78 52 H32 L22 60 L32 68 H78 Z" fill="#f59e0b" />
+        </g>
+      )}
+
+      {id === 'salad-diet' && (
+        <g>
+          <rect width="100" height="100" rx="22" fill="#22c55e" fillOpacity="0.16" />
+          <path d="M18 52 H82 Q80 80 50 80 Q20 80 18 52 Z" fill="#f8fafc" stroke="#10b981" strokeWidth="3" />
+          <circle cx="34" cy="46" r="10" fill="#22c55e" />
+          <circle cx="50" cy="42" r="11" fill="#16a34a" />
+          <circle cx="66" cy="46" r="10" fill="#4ade80" />
+          <circle cx="42" cy="48" r="5" fill="#ef4444" />
+          <circle cx="60" cy="46" r="5" fill="#fbbf24" />
+        </g>
+      )}
+
+      {id === 'tea-remedy' && (
+        <g>
+          <rect width="100" height="100" rx="22" fill="#f59e0b" fillOpacity="0.16" />
+          <path d="M24 44 H68 V64 Q68 80 46 80 Q24 80 24 64 Z" fill="#fbbf24" />
+          <path d="M68 48 H76 Q82 48 82 56 Q82 64 76 64 H68" fill="none" stroke="#f59e0b" strokeWidth="5" />
+          <path d="M36 34 Q39 26 36 20 M48 32 Q51 24 48 18 M60 34 Q63 26 60 20" stroke="#fde68a" strokeWidth="3" fill="none" strokeLinecap="round" />
         </g>
       )}
     </svg>
